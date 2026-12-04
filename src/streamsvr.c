@@ -275,10 +275,31 @@ static void write_rtcm3_msm(stream_t *str, rtcm_t *out, int msg, int sync)
     out->obs.data = data;
     out->obs.n = nobs;
 }
+/* update lock time on every input epoch -------------------------------------*/
+/* the rtcm encoder derives lock time from lltime, which it only resets when it
+*  sees LLI. with decimated output (-msg type(tint)) a slip on a skipped epoch
+*  would never reach the encoder, so track it here on every epoch instead. */
+static void update_locktime(rtcm_t *out)
+{
+    obsd_t *data;
+    int i,j;
+    
+    for (i=0;i<out->obs.n;i++) {
+        data=out->obs.data+i;
+        for (j=0;j<NFREQ+NEXOBS;j++) {
+            if (!data->code[j]) continue;
+            if (!out->lltime[data->sat-1][j].time||(data->LLI[j]&1)) {
+                out->lltime[data->sat-1][j]=data->time;
+            }
+        }
+    }
+}
 /* write obs data messages ---------------------------------------------------*/
 static void write_obs(gtime_t time, stream_t *str, strconv_t *conv)
 {
     int i,j=0;
+    
+    update_locktime(&conv->out);
     
     for (i=0;i<conv->nmsg;i++) {
         if (!is_obsmsg(conv->msgs[i])||!is_tint(time,conv->tint[i])) continue;
