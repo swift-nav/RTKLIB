@@ -135,6 +135,17 @@ jobs:
     runs-on: ubuntu-latest
     name: Publish
     steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: write-token
+        with:
+          client-id: ${{ vars.SWIFTNAV_CI_WRITE_APP_ID }}
+          private-key: ${{ secrets.SWIFTNAV_CI_WRITE_APP_PRIVATE_KEY }}
+          owner: swift-nav
+          repositories: package-registry
+          permission-contents: write
+          permission-pull-requests: write
+          permission-members: read
+
       - name: Store git tag vars
         shell: bash
         run: echo "VERSION=${GITHUB_REF##*/}" >> $GITHUB_ENV
@@ -147,6 +158,6 @@ jobs:
           DL_LINUX: "swiftnav_rtklib-${{ env.VERSION }}-Linux.zip"
           TOOLS: "str2str,sbp2rinex,rnx2rtkp"
         with:
-          token: ${{ secrets.GH_TOKEN }}
-          gh-name: ${{ secrets.GH_NAME }}
-          gh-email: ${{ secrets.GH_EMAIL }}
+          token: ${{ steps.write-token.outputs.token }}
+          gh-name: swiftnav-ci-write[bot]
+          gh-email: 369326547+swiftnav-ci-write[bot]@users.noreply.github.com
