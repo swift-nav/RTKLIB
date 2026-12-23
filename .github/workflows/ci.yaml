@@ -22,7 +22,7 @@ jobs:
           - os: ubuntu-latest
             container: ubuntu:22.04
             platform: Linux-x86_64
-          - os: swift-linux-medium-arm64
+          - os: ubuntu-24.04-arm
             container: ubuntu:22.04
             platform: Linux-aarch64
           - os: macos-latest
