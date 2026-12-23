@@ -22,7 +22,8 @@ ifeq ($(UNAME),Windows)
 OPTIONS += -DWIN32 -Wno-unused-function -Wno-unused-variable
 endif
 
-CFLAGS = -Wall -O2 -ansi -std=c99 -Wno-unused-but-set-variable -I$(SRC) $(OPTIONS) $(CTARGET)
+# char is signed on x86 and macOS, but not by default on Linux aarch64
+CFLAGS = -Wall -O2 -fsigned-char -ansi -std=c99 -Wno-unused-but-set-variable -I$(SRC) $(OPTIONS) $(CTARGET)
 
 LDLIBS= -lm -lpthread
 ifeq ($(UNAME),Linux)

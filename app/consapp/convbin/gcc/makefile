@@ -21,7 +21,8 @@ INCLUDE= -I$(SRC)
 OPTIONS= -DTRACE -DENAGLO -DENAQZS -DENAGAL -DENACMP -DENAIRN -DNFREQ=7 -DNEXOBS=3
 
 CC=gcc
-CFLAGS=-O2 -ansi -std=c99 -Wall -Wno-unused-function -Wno-unused-but-set-variable $(INCLUDE) $(OPTIONS)
+# char is signed on x86 and macOS, but not by default on Linux aarch64
+CFLAGS=-O2 -fsigned-char -ansi -std=c99 -Wall -Wno-unused-function -Wno-unused-but-set-variable $(INCLUDE) $(OPTIONS)
 DATDIR=../../../../test/data/rcvraw
 SEP="/"
 

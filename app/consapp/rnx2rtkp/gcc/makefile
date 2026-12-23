@@ -18,7 +18,8 @@ OPTS    = -DTRACE -DENAGLO -DENAQZS -DENAGAL -DENACMP -DENAIRN -DNFREQ=5
 
 # for no lapack
 CC=gcc
-CFLAGS=-Wall -O2 -g -Wno-unused-but-set-variable -I$(SRC) $(OPTS) 
+# char is signed on x86 and macOS, but not by default on Linux aarch64
+CFLAGS=-Wall -O2 -fsigned-char -g -Wno-unused-but-set-variable -I$(SRC) $(OPTS) 
 #LDLIBS  = -lm -lrt
 LDLIBS  = ../../../../lib/iers/gcc/iers.a -lgfortran -lm
 ifeq ($(UNAME),Linux)

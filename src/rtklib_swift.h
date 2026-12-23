@@ -1,1 +1,1 @@
-#define SWIFT_VER_RTKLIB  "swift2.7" /* swift tool version */
+#define SWIFT_VER_RTKLIB  "swift2.8" /* swift tool version */
